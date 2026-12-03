@@ -1,0 +1,44 @@
+{
+    "name": "your/reponame",
+    "description": "Common shareable functionality",
+    "type": "library",
+    "authors": [
+        {
+            "name": "you",
+            "email": "you@yourserver.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "YourProject\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "YourProject\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "php-di/php-di": "^7.0",
+        "ext-json": "*",
+        "zuzsso/di-manifest": "v2.0.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.2.3",
+        "phpmd/phpmd": "@stable"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/zuzsso/di-manifest"
+        }
+    ]
+}
