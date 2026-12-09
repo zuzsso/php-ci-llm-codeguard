@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace YourProject\Tests;
+namespace CodeGuard\Tests;
 
 use DI\Container;
 use PHPUnit\Framework\TestCase;
 
-class CustomTestCase extends TestCase
+class CodeGuardCustomTestCase extends TestCase
 {
     protected Container $diContainer;
 

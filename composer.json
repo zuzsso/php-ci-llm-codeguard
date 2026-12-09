@@ -4,8 +4,8 @@
     "type": "library",
     "authors": [
         {
-            "name": "you",
-            "email": "you@yourserver.com"
+            "name": "Nicolas Santamaria",
+            "email": "ndsans@gmail.com"
         }
     ],
     "minimum-stability": "stable",
@@ -17,28 +17,53 @@
     },
     "autoload": {
         "psr-4": {
-            "YourProject\\": "src/"
+            "CodeGuard\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "YourProject\\Tests\\": "tests/"
+            "CodeGuard\\Tests\\": "tests/"
         }
     },
     "require": {
         "php": "^8.3",
-        "php-di/php-di": "^7.0",
+        "ext-dom": "*",
         "ext-json": "*",
-        "zuzsso/di-manifest": "v2.0.0"
+        "php-di/php-di": "^7.0",
+        "zuzsso/di-manifest": "^2.0",
+        "zuzsso/fileutils": "^1.0",
+        "zuzsso/json-validator": "^5.0",
+        "zuzsso/typed-collection": "^2.0",
+        "ext-curl": "*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^8.2.3",
-        "phpmd/phpmd": "@stable"
+        "phpmd/phpmd": "@stable",
+        "phpunit/phpunit": "^11.5"
     },
     "repositories": [
         {
             "type": "vcs",
             "url": "https://github.com/zuzsso/di-manifest"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/zuzsso/php-json-validator"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/zuzsso/php-math"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/zuzsso/php-typed-collection"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/zuzsso/php-fileutils"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/zuzsso/php-cryptography"
         }
     ]
 }

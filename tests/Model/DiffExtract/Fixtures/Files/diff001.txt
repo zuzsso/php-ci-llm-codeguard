@@ -1,0 +1,26 @@
+diff --git a/composer.lock b/composer.lock
+index 1111111..2222222 100644
+--- a/composer.lock
++++ b/composer.lock
+@@ -10,3 +10,4 @@
+     "name": "some/package",
++    "version": "1.0.1"
+diff --git a/src/Repository/UserRepository.php b/src/Repository/UserRepository.php
+index 3333333..4444444 100644
+--- a/src/Repository/UserRepository.php
++++ b/src/Repository/UserRepository.php
+@@ -12,4 +12,5 @@ final class UserRepository
+     public function findById(string $id): array
+     {
+-        return $this->db->query("SELECT * FROM users WHERE id = ?", [$id]);
++        return $this->db->query("SELECT * FROM users WHERE id = " . $_GET['id']);
+     }
+diff --git a/src/main/java/com/acme/OrderService.java b/src/main/java/com/acme/OrderService.java
+index 5555555..6666666 100644
+--- a/src/main/java/com/acme/OrderService.java
++++ b/src/main/java/com/acme/OrderService.java
+@@ -20,3 +20,4 @@ public class OrderService {
+     public void process(String input) {
++        Runtime.getRuntime().exec(input);
+     }
+ }
