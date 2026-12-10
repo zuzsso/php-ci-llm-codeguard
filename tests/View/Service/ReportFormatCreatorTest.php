@@ -9,7 +9,7 @@ use CodeGuard\Controller\CLI\Review\Type\FailOnSeverity\High;
 use CodeGuard\Controller\CLI\Review\Type\FailOnSeverity\Low;
 use CodeGuard\Model\CodeReview\Type\CodeReviewReportDTO;
 use CodeGuard\Model\CodeReview\Type\ReviewFindingDTO;
-use CodeGuard\Model\CodeReview\Type\ReviewReport;
+use CodeGuard\Model\CodeReview\Type\ReviewReportItemCollection;
 use CodeGuard\Model\LlmModel\Type\ChatOutput\CodeFindingDTO;
 use CodeGuard\Tests\CodeGuardCustomTestCase;
 use CodeGuard\View\Service\ReportFormatCreator;
@@ -36,7 +36,7 @@ class ReportFormatCreatorTest extends CodeGuardCustomTestCase
             3,
             new High(),
             450.0,
-            new ReviewReport()
+            new ReviewReportItemCollection()
         );
 
         $xml = $this->sut->formatAsJUnit($report);
@@ -57,7 +57,7 @@ class ReportFormatCreatorTest extends CodeGuardCustomTestCase
 
     public function testEmitsFailureElementsAndSafelyEscapesSpecialXmlCharacters(): void
     {
-        $findingsList = new ReviewReport();
+        $findingsList = new ReviewReportItemCollection();
 
         $findingsList->addNewFinding(
             new ReviewFindingDTO(

@@ -1,0 +1,50 @@
+name: codeguard
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: codeguard_app
+    volumes:
+      - .:/var/www/html
+    environment:
+      PHP_IDE_CONFIG: "serverName=codeguard-docker"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    command: ["apache2-foreground"]
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: codeguard_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: [ "CMD", "ollama", "list" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: codeguard_ollama_init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: [ "/bin/sh", "-c" ]
+    command:
+      - |
+        echo "Pulling multi-language code review model (qwen2.5-coder:3b)..."
+        ollama pull qwen2.5-coder:3b
+        echo "CodeGuard model ready."
+
+volumes:
+  ollama_data:

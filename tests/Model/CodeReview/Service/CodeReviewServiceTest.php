@@ -56,7 +56,7 @@ class CodeReviewServiceTest extends CodeGuardCustomTestCase
         self::assertSame(0, $report->getFilesReviewedCount());
         self::assertFalse($report->hasBlockingIssues());
 
-        self::assertSame([], $report->getFindings()->toDeepArray());
+        self::assertSame([], $report->getItems()->toDeepArray());
     }
 
     public function testBlocksQualityGateWhenFindingMeetsOrExceedsThreshold(): void
@@ -101,8 +101,8 @@ class CodeReviewServiceTest extends CodeGuardCustomTestCase
 
         self::assertSame(1, $report->getFilesReviewedCount());
         self::assertTrue($report->hasBlockingIssues());
-        self::assertSame(1, $report->getFindings()->getSeverityCount(new Critical()));
-        self::assertSame('SQL Injection', ($report->getFindings()->toDeepArray())[0]['category']);
+        self::assertSame(1, $report->getItems()->getSeverityCount(new Critical()));
+        self::assertSame('SQL Injection', ($report->getItems()->toDeepArray())[0]['category']);
     }
 
     public function testPassesQualityGateWhenFindingIsBelowThreshold(): void
@@ -130,6 +130,6 @@ class CodeReviewServiceTest extends CodeGuardCustomTestCase
         $report = $this->sut->reviewRange('/var/www/html', 'origin/main', 'HEAD', new High());
 
         self::assertFalse($report->hasBlockingIssues());
-        self::assertCount(1, $report->getFindings()->toDeepArray());
+        self::assertCount(1, $report->getItems()->toDeepArray());
     }
 }

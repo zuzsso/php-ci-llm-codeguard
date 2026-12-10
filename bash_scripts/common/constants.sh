@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# shellcheck disable=SC2034
+
+SCRIPT_PATH=$(dirname "$(readlink -f "$0")");
+PROJECT_PATH_HOST="$SCRIPT_PATH/../../"
+PROJECT_PATH_CONTAINER="/var/www/html/"
+PHP_UNIT_BIN_PATH_HOST="${PROJECT_PATH_HOST}vendor/bin/phpunit"
+
+PHP_UNIT_BIN_PATH_CONTAINER="${PROJECT_PATH_CONTAINER}vendor/bin/phpunit"
+PHP_APP_CONTAINER_NAME="app"
+CONTROLLER_PATH="${PROJECT_PATH_CONTAINER}"src/Controller/
+CONTAINER_BIN_PATH="${PROJECT_PATH_CONTAINER}bin/"

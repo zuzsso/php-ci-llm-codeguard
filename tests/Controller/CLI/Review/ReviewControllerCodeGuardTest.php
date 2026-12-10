@@ -8,7 +8,7 @@ use CodeGuard\Controller\CLI\Review\ReviewController;
 use CodeGuard\Controller\CLI\Review\Type\FailOnSeverity\High;
 use CodeGuard\Model\CodeReview\Type\CodeReviewReportDTO;
 use CodeGuard\Model\CodeReview\Type\ReviewFindingDTO;
-use CodeGuard\Model\CodeReview\Type\ReviewReport;
+use CodeGuard\Model\CodeReview\Type\ReviewReportItemCollection;
 use CodeGuard\Model\CodeReview\UseCase\ReviewCode;
 use CodeGuard\Model\LlmModel\Type\ChatOutput\CodeFindingDTO;
 use CodeGuard\Tests\CodeGuardCustomTestCase;
@@ -74,7 +74,7 @@ class ReviewControllerCodeGuardTest extends CodeGuardCustomTestCase
     {
         $tmpFile = $this->generateTemporaryFilename->randomNameWithExtensionAndGetFullPath(new Txt());
 
-        $reviewFindingCollection = new ReviewReport();
+        $reviewFindingCollection = new ReviewReportItemCollection();
         $newFinding = new ReviewFindingDTO(
             'src/Auth.php',
             'PHP',
